@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08080a"><title>Kaykaçlar Jant Lastik · Ödeme Bilgileri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#08080a;--line:rgba(255,255,255,.09);--mut:#8b8b90;--ok:#22c55e}
+html{background:var(--bg)}
+body{min-height:100svh;color:#f4f4f5;font-family:Manrope,system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;align-items:center;padding:max(28px,env(safe-area-inset-top)) 18px 26px;overflow-x:hidden;position:relative}
+.glow{position:fixed;top:-180px;left:50%;width:560px;height:420px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,255,255,.10),transparent);pointer-events:none}
+.stripes{position:fixed;inset:0;background:repeating-linear-gradient(118deg,rgba(255,255,255,.028) 0 2px,transparent 2px 22px);-webkit-mask:linear-gradient(180deg,#000 0,transparent 55%);mask:linear-gradient(180deg,#000 0,transparent 55%);pointer-events:none}
+main{position:relative;width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center}
+.logo{width:132px;filter:drop-shadow(0 12px 28px rgba(0,0,0,.6));animation:pop .7s cubic-bezier(.2,1.3,.4,1) both}
+.badge{margin-top:16px;display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.03);font:700 11px "Space Grotesk",sans-serif;letter-spacing:2.4px;color:#bdbdc2;text-transform:uppercase;animation:up .5s .08s ease both}
+.badge i{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+/* banka kartı */
+.card{position:relative;width:100%;margin-top:22px;aspect-ratio:1.586;border-radius:20px;padding:20px 20px 18px;overflow:hidden;
+ background:radial-gradient(120% 140% at 0% 0%,#2a2a2e 0%,#151517 45%,#0c0c0e 100%);border:1px solid rgba(255,255,255,.12);
+ box-shadow:0 30px 60px -20px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.08);display:flex;flex-direction:column;animation:up .6s .14s ease both}
+.card:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(118deg,rgba(255,255,255,.035) 0 1px,transparent 1px 9px);pointer-events:none}
+.card:after{content:"";position:absolute;top:-60%;left:-60%;width:60%;height:220%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.10),transparent);animation:sheen 4.5s 1s ease-in-out infinite}
+.top{display:flex;justify-content:space-between;align-items:center;position:relative}
+.bank{font:800 15px Manrope,sans-serif;letter-spacing:.3px}
+.nfc{width:22px;height:22px;opacity:.75}
+.chip{position:relative;margin-top:auto;width:40px;height:30px;border-radius:7px;background:linear-gradient(135deg,#e9e9ec,#9d9da3 55%,#d7d7db);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.chip:before{content:"";position:absolute;inset:7px 9px;border:1px solid rgba(0,0,0,.28);border-radius:4px}
+.iban{position:relative;margin-top:14px;display:flex;flex-wrap:wrap;gap:4px 9px;font:700 clamp(17px,5.3vw,21px) "Space Grotesk",monospace;letter-spacing:.6px;text-shadow:0 1px 0 rgba(0,0,0,.6)}
+.holder{position:relative;margin-top:12px;display:flex;justify-content:space-between;align-items:flex-end}
+.holder small{display:block;font:700 9px "Space Grotesk",sans-serif;letter-spacing:2px;color:var(--mut);text-transform:uppercase}
+.holder b{display:block;margin-top:3px;font:800 14px Manrope,sans-serif;letter-spacing:1.2px;text-transform:uppercase}
+.holder .mg{font:800 11px "Space Grotesk",sans-serif;letter-spacing:1.6px;color:#cfcfd4;text-align:right;line-height:1.15}
+/* bilgi satırları */
+.list{width:100%;margin-top:18px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.025);overflow:hidden;animation:up .6s .2s ease both}
+.it{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px}
+.it+.it{border-top:1px solid var(--line)}
+.it .t{flex:1;min-width:0}
+.it small{display:block;font:700 10px "Space Grotesk",sans-serif;letter-spacing:2px;color:var(--mut);text-transform:uppercase}
+.it span{display:block;margin-top:3px;font-weight:700;font-size:15px;white-space:normal;word-break:break-word}
+.cp{flex:0 0 auto;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:#161618;color:#e9e9ec;display:grid;place-items:center;cursor:pointer;transition:.2s}
+.cp svg{width:18px;height:18px}
+.cp.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn{width:100%;margin-top:16px;height:60px;border:0;border-radius:18px;background:linear-gradient(180deg,#fff,#e4e4e7);color:#0a0a0b;font:800 17px Manrope,sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;box-shadow:0 14px 34px -10px rgba(255,255,255,.35);transition:transform .15s,background .25s,color .25s;animation:up .6s .26s ease both}
+.btn:active{transform:scale(.98)}
+.btn.ok{background:var(--ok);color:#fff;box-shadow:0 14px 34px -10px rgba(34,197,94,.6)}
+.btn svg{width:20px;height:20px}
+.steps{width:100%;margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;animation:up .6s .32s ease both}
+.st{padding:12px 8px;border:1px solid var(--line);border-radius:14px;text-align:center;background:rgba(255,255,255,.02)}
+.st em{display:grid;place-items:center;width:24px;height:24px;margin:0 auto 7px;border-radius:50%;background:#fff;color:#000;font:800 12px "Space Grotesk",sans-serif;font-style:normal}
+.st p{font-size:12px;line-height:1.35;color:#c4c4c9;font-weight:600}
+.note{margin-top:16px;padding:12px 14px;width:100%;border-radius:14px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.14);font-size:13px;line-height:1.5;color:#b5b5ba;text-align:center;animation:up .6s .38s ease both}
+.note b{color:#fff}
+footer{margin-top:auto;padding-top:30px;display:flex;align-items:center;gap:8px;font:700 10px "Space Grotesk",sans-serif;letter-spacing:2.5px;color:#55555a}
+footer i{width:16px;height:1px;background:#333}
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,140px);display:flex;align-items:center;gap:8px;background:#111113;border:1px solid rgba(34,197,94,.5);color:#fff;font-weight:700;font-size:14px;padding:12px 16px;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.6);transition:transform .35s cubic-bezier(.2,1.2,.4,1);z-index:9}
+.toast i{width:20px;height:20px;border-radius:50%;background:var(--ok);display:grid;place-items:center;font-style:normal;font-size:12px}
+.toast.on{transform:translate(-50%,0)}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+@keyframes sheen{0%{left:-60%}35%,100%{left:130%}}
+.brand{display:flex;flex-direction:column;align-items:center;animation:pop .7s cubic-bezier(.2,1.3,.4,1) both}
+.wheel{width:118px;height:118px;filter:drop-shadow(0 14px 26px rgba(0,0,0,.7));animation:spin 1.4s cubic-bezier(.2,.8,.2,1) both}
+.bt{margin-top:14px;text-align:center}.bt b{display:block;font:700 30px "Space Grotesk",sans-serif;letter-spacing:5px}
+.bt span{display:block;margin-top:2px;font:700 13px "Space Grotesk",sans-serif;letter-spacing:6px;color:#F5B400}
+.bt em{display:inline-block;margin-top:9px;font:800 10.5px Manrope,sans-serif;font-style:normal;letter-spacing:1.6px;text-transform:uppercase;color:#111;background:#F5B400;padding:4px 9px;border-radius:6px}
+@keyframes spin{from{transform:rotate(-200deg) scale(.7);opacity:0}to{transform:none;opacity:1}}
+.badge i{background:#F5B400!important;box-shadow:0 0 10px #F5B400!important}
+.st em{background:#F5B400!important}
+</style></head><body>
+<div class="glow"></div><div class="stripes"></div>
+<main>
+<div class="brand"><svg class="wheel" viewBox="-110 -110 220 220"><defs>
+<linearGradient id="rim" x1="0" y1="-1" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f6"/><stop offset=".5" stop-color="#9a9aa1"/><stop offset="1" stop-color="#e2e2e6"/></linearGradient>
+<radialGradient id="tyre"><stop offset=".6" stop-color="#2a2a2d"/><stop offset="1" stop-color="#111113"/></radialGradient></defs>
+<circle r="100" fill="url(#tyre)"/><rect x="-5" y="-98" width="10" height="16" rx="2" transform="rotate(0)" fill="#1a1a1c"/><rect x="-5" y="-98" width="10" height="16" rx="2" transform="rotate(12)" fill="#1a1a1c"/><rect x="-5" y="-98" width="10" height="16" rx="2" transform="rotate(24)" fill="#1a1a1c"/><rect x="-5" y="-98" width="10" height="16" rx="2" transform="rotate(36)" fill="#1a1a1c"/><rect x="-5" y="-98" width="10" height="16" rx="2" transform="rotate(48)" fill="#1a1a1c"/><rect x="-5" y="-98" width="10" height="16" rx="2" transform="rotate(60)" fill="#1a1a1c"/><rect x="-5" y="-98" width="10" height="16" rx="2" transform="rotate(72)" fill="#1a1a1c"/><rect x="-5" y="-98" width="10" height="16" rx="2" transform="rotate(84)" fill="#1a1a1c"/><rect x="-5" y="-98" width="10" height="16" rx="2" transform="rotate(96)" fill="#1a1a1c"/><rect x="-5" y="-98" width="10" height="16" rx="2" transform="rotate(108)" fill="#1a1a1c"/><rect x="-5" y="-98" width="10" height="16" rx="2" transform="rotate(120)" fill="#1a1a1c"/><rect x="-5" y="-98" width="10" height="16" rx="2" transform="rotate(132)" fill="#1a1a1c"/><rect x="-5" y="-98" width="10" height="16" rx="2" transform="rotate(144)" fill="#1a1a1c"/><rect x="-5" y="-98" width="10" height="16" rx="2" transform="rotate(156)" fill="#1a1a1c"/><rect x="-5" y="-98" width="10" height="16" rx="2" transform="rotate(168)" fill="#1a1a1c"/><rect x="-5" y="-98" width="10" height="16" rx="2" transform="rotate(180)" fill="#1a1a1c"/><rect x="-5" y="-98" width="10" height="16" rx="2" transform="rotate(192)" fill="#1a1a1c"/><rect x="-5" y="-98" width="10" height="16" rx="2" transform="rotate(204)" fill="#1a1a1c"/><rect x="-5" y="-98" width="10" height="16" rx="2" transform="rotate(216)" fill="#1a1a1c"/><rect x="-5" y="-98" width="10" height="16" rx="2" transform="rotate(228)" fill="#1a1a1c"/><rect x="-5" y="-98" width="10" height="16" rx="2" transform="rotate(240)" fill="#1a1a1c"/><rect x="-5" y="-98" width="10" height="16" rx="2" transform="rotate(252)" fill="#1a1a1c"/><rect x="-5" y="-98" width="10" height="16" rx="2" transform="rotate(264)" fill="#1a1a1c"/><rect x="-5" y="-98" width="10" height="16" rx="2" transform="rotate(276)" fill="#1a1a1c"/><rect x="-5" y="-98" width="10" height="16" rx="2" transform="rotate(288)" fill="#1a1a1c"/><rect x="-5" y="-98" width="10" height="16" rx="2" transform="rotate(300)" fill="#1a1a1c"/><rect x="-5" y="-98" width="10" height="16" rx="2" transform="rotate(312)" fill="#1a1a1c"/><rect x="-5" y="-98" width="10" height="16" rx="2" transform="rotate(324)" fill="#1a1a1c"/><rect x="-5" y="-98" width="10" height="16" rx="2" transform="rotate(336)" fill="#1a1a1c"/><rect x="-5" y="-98" width="10" height="16" rx="2" transform="rotate(348)" fill="#1a1a1c"/><circle r="80" fill="none" stroke="#3a3a3e" stroke-width="2"/>
+<circle r="68" fill="#0e0e10"/><circle r="66" fill="none" stroke="url(#rim)" stroke-width="5"/><path d="M-7,-20 L-11,-58 Q0,-64 11,-58 L7,-20 Z" transform="rotate(0)" fill="url(#rim)"/><path d="M-7,-20 L-11,-58 Q0,-64 11,-58 L7,-20 Z" transform="rotate(72)" fill="url(#rim)"/><path d="M-7,-20 L-11,-58 Q0,-64 11,-58 L7,-20 Z" transform="rotate(144)" fill="url(#rim)"/><path d="M-7,-20 L-11,-58 Q0,-64 11,-58 L7,-20 Z" transform="rotate(216)" fill="url(#rim)"/><path d="M-7,-20 L-11,-58 Q0,-64 11,-58 L7,-20 Z" transform="rotate(288)" fill="url(#rim)"/>
+<circle r="22" fill="url(#rim)"/><circle r="9" fill="#F5B400"/><circle cx="0" cy="-12" r="2.6" transform="rotate(36)" fill="#0b0b0c"/><circle cx="0" cy="-12" r="2.6" transform="rotate(108)" fill="#0b0b0c"/><circle cx="0" cy="-12" r="2.6" transform="rotate(180)" fill="#0b0b0c"/><circle cx="0" cy="-12" r="2.6" transform="rotate(252)" fill="#0b0b0c"/><circle cx="0" cy="-12" r="2.6" transform="rotate(324)" fill="#0b0b0c"/></svg><div class="bt"><b>KAYKAÇLAR</b><span>JANT · LASTİK</span><em>Dunlop Bayi</em></div></div>
+<div class="badge"><i></i>Güvenli Ödeme Bilgileri</div>
+
+<div class="card">
+ <div class="top"><div class="bank">TEB</div>
+ <svg class="nfc" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M8.5 7.5a6 6 0 0 1 0 9"/><path d="M12 5a9.5 9.5 0 0 1 0 14"/><path d="M15.5 2.5a13 13 0 0 1 0 19"/><path d="M5 10a2.5 2.5 0 0 1 0 4"/></svg></div>
+ <div class="chip"></div>
+ <div class="iban"><span>TR03</span><span>0003</span><span>2000</span><span>0000</span><span>0061</span><span>5098</span><span>95</span></div>
+ <div class="holder"><div><small>Hesap Sahibi</small><b>MUSTAFA KAYKAÇ</b></div><div class="mg">KAYKAÇLAR<br>JANT · LASTİK</div></div>
+</div>
+
+<div class="list">
+ <div class="it"><div class="t"><small>IBAN</small><span>TR03 0003 2000 0000 0061 5098 95</span></div><button class="cp" data-v="TR030003200000000061509895" data-m="IBAN kopyalandı" aria-label="IBAN kopyala"></button></div>
+ <div class="it"><div class="t"><small>Alıcı Adı</small><span>Mustafa Kaykaç</span></div><button class="cp" data-v="Mustafa Kaykaç" data-m="Alıcı adı kopyalandı" aria-label="Alıcı adını kopyala"></button></div>
+ <div class="it"><div class="t"><small>Banka</small><span>TEB · Türk Ekonomi Bankası</span></div></div>
+</div>
+
+<button class="btn" id="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>IBAN'ı Kopyala</span></button>
+
+<div class="steps">
+ <div class="st"><em>1</em><p>IBAN'ı kopyalayın</p></div>
+ <div class="st"><em>2</em><p>Banka uygulamanızı açın</p></div>
+ <div class="st"><em>3</em><p>Yapıştırıp gönderin</p></div>
+</div>
+<div class="note">Lütfen açıklama kısmına <b>adınızı ve soyadınızı</b> yazınız.</div>
+</main>
+<footer><i></i>HATEM DİJİTAL<i></i></footer>
+<div class="toast" id="t"><i>✓</i><span></span></div>
+<script>
+const ic='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',ok='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>';
+document.querySelectorAll('.cp').forEach(b=>{b.innerHTML=ic;b.onclick=()=>kop(b.dataset.v,b.dataset.m,()=>{b.classList.add('ok');b.innerHTML=ok;setTimeout(()=>{b.classList.remove('ok');b.innerHTML=ic},1800)})});
+const B=document.getElementById('btn');B.onclick=()=>kop('TR030003200000000061509895','IBAN kopyalandı',()=>{B.classList.add('ok');B.querySelector('span').textContent='Kopyalandı';setTimeout(()=>{B.classList.remove('ok');B.querySelector('span').textContent="IBAN'ı Kopyala"},2000)});
+function kop(v,m,f){const d=()=>{const t=document.getElementById('t');t.querySelector('span').textContent=m;t.classList.add('on');clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('on'),1900);navigator.vibrate&&navigator.vibrate(30);f&&f()};
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(v).then(d,()=>fb(v,d));else fb(v,d)}
+function fb(v,d){const a=document.createElement('textarea');a.value=v;a.setAttribute('readonly','');a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,99);try{document.execCommand('copy')}catch(e){}a.remove();d()}
+</script></body></html>
